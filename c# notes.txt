@@ -1,0 +1,326 @@
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+
+// class for baking breads
+class breadBaker {
+    public string breadbaker(){
+        return "Baking bread...";
+    }
+}
+
+// class for supplyOrders
+class SupplyOrders{
+    public string Supplyorder(){
+        return "Supplying the orders";
+    }
+}
+
+// class for serving custormer
+class ServingCustomer{
+    public string Servingcustomer(){
+        return "Serving the customers";
+    }
+}
+
+
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        Console.WriteLine("hello");
+        
+        // single responsibility principle 
+        
+        breadBaker bd  = new breadBaker();
+        string result = bd.breadbaker();
+        Console.WriteLine(result);
+        
+        
+       SupplyOrders SO  = new SupplyOrders();
+        string result2 = SO.breadbaker();
+        Console.WriteLine(result);
+        
+        
+        
+        breadBaker bd  = new breadBaker();
+        string result = bd.breadbaker();
+        Console.WriteLine(result);
+        
+    }
+}
+=====================================================
+open/close principle 
+
+without open/close principle
+using System;
+
+public class HelloWorld
+{
+    public double CalculateArea(string shape, double size)
+    {
+        if (shape == "circle")
+            return 3.14 * size * size;
+        else if (shape == "square")
+            return size * size;
+
+        return 0;
+    }
+
+    public static void Main(string[] args)
+    {
+        HelloWorld calc = new HelloWorld();
+        double area = calc.CalculateArea("circle", 2);
+        Console.WriteLine(area);
+    }
+}
+
+with open/close principle
+
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+
+    public interface shape{
+        public void drawShape();
+    } 
+    
+public class Triangle : shape {
+    public void  drawShape(){
+        Console.WriteLine("Triangle is drawned");
+    }
+}
+
+public class HelloWorld
+{
+    
+    
+    public static void Main(string[] args)
+    {
+        Triangle Tribuj = new Triangle();
+        Tribuj.drawShape();
+    }
+}
+
+// Note :- The IShape interface is closed for modification (we don’t touch it again).
+
+// The system is open for extension → if you want a Triangle, you just make a new class that implements Shape, without changing Circle, Square, or Program.
+
+
+=======================================================
+lescov principle --> subclass object can replace the super class. 
+example - if B extends A then B should B must be act like A class. 
+
+without principle -- 
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+
+public class HelloWorld
+{
+    
+    public class Birds {
+        public void CanFly(){
+            Console.WriteLine("Can Fly");
+        }
+    }
+    
+    public class oshtrich : Birds {
+        public void CanFly(){
+            Console.WriteLine(" oshtrich Cannot Fly");
+        }
+    }
+    public static void Main(string[] args)
+    {
+      oshtrich os = new oshtrich();
+      os.CanFly();
+    }
+}
+
+-------------with principle 
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+
+public interface BirdFly{
+    public void fly(){
+        Console.WriteLine("Yes can Fly");
+    }
+}
+
+public class Birds : BirdFly{
+       public void fly(){
+           Console.WriteLine("yes I can Fly");
+       }
+    }
+    
+    public class oshtrich : BirdFly{
+        public void CanFly(){
+           Console.WriteLine("ostrich cannot fly");
+        }
+    }
+
+public class HelloWorld
+{
+    
+    
+    public static void Main(string[] args)
+    {
+        
+      Birds Br = new Birds();
+      Br.fly();
+      
+      oshtrich os = new oshtrich();
+      os.CanFly();
+    }
+}
+=================================================
+Its better to make a specific nd more smaller interface , rather then more general purpose interface. 
+Hum yha ye dhiyan rakhenge ki classes sirf vhi methods ko implement kre jo jaruri h . Aur interface ke andr hi method hoti h . so we are trying to say 
+ki interface ko small aur specific banao 
+
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+// ========Interface segrigation==============
+// A client (class) should not be forced to depend on methods it does not use.
+// Instead of one “fat” interface, we split it into smaller, more specific ones.
+using System;
+
+public interface IWorkable
+{
+    void Work();
+}
+
+public interface IEatable
+{
+    void Eat();
+}
+
+public class Human : IWorkable, IEatable
+{
+    public void Work()
+    {
+        Console.WriteLine("Human is working...");
+    }
+
+    public void Eat()
+    {
+        Console.WriteLine("Human is eating...");
+    }
+}
+
+public class Robot : IWorkable
+{
+    public void Work()
+    {
+        Console.WriteLine("Robot is working...");
+    }
+}
+
+public class Program
+{
+    public static void Main()
+    {
+        IWorkable humanWorker = new Human();
+        humanWorker.Work();
+
+        IEatable humanEater = new Human();
+        humanEater.Eat();
+
+        IWorkable robotWorker = new Robot();
+        robotWorker.Work();
+      
+    }
+}
+=================================================
+dependency injection :- 
+
+// 1.High-level modules (business logic) should not depend on low-level modules (details).
+
+// 2. Both should depend on abstractions (interfaces).
+
+// 3. Abstractions should not depend on details — details depend on abstractions.
+
+using System;
+
+// Abstraction
+public interface ISwitchable
+{
+    void TurnOn();
+    void TurnOff();
+}
+
+// Low-level module: LightBulb
+public class LightBulb : ISwitchable
+{
+    public void TurnOn()
+    {
+        Console.WriteLine("LightBulb: ON");
+    }
+
+    public void TurnOff()
+    {
+        Console.WriteLine("LightBulb: OFF");
+    }
+}
+
+// Another low-level module: Fan
+public class Fan : ISwitchable
+{
+    public void TurnOn()
+    {
+        Console.WriteLine("Fan: Spinning...");
+    }
+
+    public void TurnOff()
+    {
+        Console.WriteLine("Fan: Stopped.");
+    }
+}
+
+// High-level module depends only on abstraction
+public class Switch
+{
+    private readonly ISwitchable _device;
+
+    public Switch(ISwitchable device)
+    {
+        _device = device;
+    }
+
+    public void On()
+    {
+        _device.TurnOn();
+    }
+
+    public void Off()
+    {
+        _device.TurnOff();
+    }
+}
+
+public class Program
+{
+    public static void Main()
+    {
+        ISwitchable bulb = new LightBulb();
+        ISwitchable fan = new Fan();
+
+        var switch1 = new Switch(bulb);
+        var switch2 = new Switch(fan);
+
+        switch1.On();
+        switch1.Off();
+
+        switch2.On();
+        switch2.Off();
+    }
+}
+
+
